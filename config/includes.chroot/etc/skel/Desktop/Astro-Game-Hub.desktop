@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Astro Game Hub
+Comment=Install optional gaming launchers
+Exec=/usr/local/bin/astro-game-hub
+Icon=applications-games
+Terminal=false
+Categories=Game;

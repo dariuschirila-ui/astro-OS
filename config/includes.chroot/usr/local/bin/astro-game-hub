@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+if ! command -v flatpak >/dev/null 2>&1; then
+  zenity --error --text="Flatpak is not installed."
+  exit 1
+fi
+flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+choice="$(zenity --list --title="Astro Game Hub" --text="Choose an optional launcher" \
+  --column="Launcher" --column="Purpose" \
+  "Steam" "PC game library" \
+  "Heroic" "Epic, GOG and Amazon games" \
+  "Lutris" "Game manager" \
+  "Prism Launcher" "Minecraft Java launcher" \
+  "Bottles" "Some Windows applications" --height=360 --width=620)" || exit 0
+case "$choice" in
+  Steam) app="com.valvesoftware.Steam" ;;
+  Heroic) app="com.heroicgameslauncher.hgl" ;;
+  Lutris) app="net.lutris.Lutris" ;;
+  "Prism Launcher") app="org.prismlauncher.PrismLauncher" ;;
+  Bottles) app="com.usebottles.bottles" ;;
+  *) exit 0 ;;
+esac
+flatpak install --user -y flathub "$app"
+zenity --info --title="Astro Game Hub" --text="$choice installation finished."

@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+
+lb config noauto \
+  --mode debian \
+  --distribution trixie \
+  --architectures amd64 \
+  --archive-areas "main contrib non-free non-free-firmware" \
+  --binary-image iso-hybrid \
+  --debian-installer live \
+  --bootappend-live "boot=live components username=astro hostname=astroos locales=en_US.UTF-8 keyboard-layouts=us" \
+  --iso-application "Astro OS 5.0" \
+  --iso-publisher "Astro OS Project" \
+  --iso-volume "ASTRO_OS_50" \
+  --firmware-binary true \
+  --firmware-chroot true \
+  --apt-recommends true \
+  --memtest none \
+  "$@"

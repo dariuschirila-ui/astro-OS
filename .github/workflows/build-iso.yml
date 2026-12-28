@@ -1,0 +1,51 @@
+name: Build Astro OS 5.0 ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: astro-os-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate source
+        run: |
+          chmod +x auto/config scripts/*.sh config/includes.chroot/usr/local/bin/astro-*
+          ./scripts/check-source.sh
+      - name: Install live-build
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y live-build debootstrap squashfs-tools xorriso
+      - name: Build ISO
+        run: |
+          sudo lb config
+          sudo lb build 2>&1 | tee build.log
+      - name: Validate and checksum ISO
+        run: |
+          test -s live-image-amd64.hybrid.iso
+          cp live-image-amd64.hybrid.iso astro-os-5.0-amd64.iso
+          sha256sum astro-os-5.0-amd64.iso > astro-os-5.0-amd64.iso.sha256
+          file astro-os-5.0-amd64.iso
+      - name: Upload ISO and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: astro-os-5.0-amd64
+          path: |
+            astro-os-5.0-amd64.iso
+            astro-os-5.0-amd64.iso.sha256
+            build.log
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14

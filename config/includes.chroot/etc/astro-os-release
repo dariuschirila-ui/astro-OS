@@ -1,0 +1,7 @@
+NAME="Astro OS"
+VERSION="5.0"
+ID=astro
+ID_LIKE=debian
+PRETTY_NAME="Astro OS 5.0 (Debian 13 Trixie)"
+VERSION_ID="5.0"
+HOME_URL="https://github.com/dariuschirila-ui/astro-OS"

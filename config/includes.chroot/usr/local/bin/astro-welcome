@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+zenity --info --title="Welcome to Astro OS 5.0" --width=500 \
+ --text="Welcome to Astro OS!\n\nUse the application launcher to open apps, System Settings to customize your desktop, Discover to find software, and Astro Game Hub for optional game launchers.\n\nThis is a development build. Back up your files before installing. Not every Windows game or application is supported on Linux." || true

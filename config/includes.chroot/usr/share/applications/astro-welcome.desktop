@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to Astro OS
+Comment=Learn about your Astro OS desktop
+Exec=/usr/local/bin/astro-welcome
+Icon=help-about
+Terminal=false
+Categories=System;

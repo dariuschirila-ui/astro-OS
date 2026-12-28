@@ -1,0 +1,71 @@
+# Astro OS 5.0 — Debian 13 KDE live desktop
+task-kde-desktop
+sddm
+plasma-nm
+plasma-pa
+plasma-discover
+plasma-discover-backend-flatpak
+systemsettings
+dolphin
+konsole
+ark
+kde-spectacle
+kate
+kcalc
+kio-extras
+partitionmanager
+sudo
+
+# Browsers and application support
+firefox-esr
+chromium
+flatpak
+zenity
+xdg-utils
+xdg-desktop-portal
+xdg-desktop-portal-kde
+xdg-desktop-portal-gtk
+
+# Networking, audio, Bluetooth and printing
+network-manager
+network-manager-openvpn
+bluez
+blueman
+bluedevil
+pipewire-audio
+wireplumber
+pavucontrol
+cups
+system-config-printer
+sane-airscan
+
+# Graphics and gaming utilities
+mesa-vulkan-drivers
+mesa-utils
+vulkan-tools
+mangohud
+gamemode
+
+# Firmware
+firmware-linux
+firmware-iwlwifi
+firmware-realtek
+firmware-amd-graphics
+firmware-misc-nonfree
+
+# Everyday applications and utilities
+vlc
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+gparted
+synaptic
+micro
+git
+curl
+wget
+htop
+gnome-keyring
+fonts-noto-color-emoji
+papirus-icon-theme
+os-prober
