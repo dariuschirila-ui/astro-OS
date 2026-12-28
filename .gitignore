@@ -1,0 +1,8 @@
+/chroot/
+/binary/
+/cache/
+/.build/
+/live-image-*.iso
+/astro-os-*.iso
+*.log
+*.sha256
