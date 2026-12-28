@@ -1,86 +1,59 @@
-# Astro OS 5.0 — Debian Gaming Desktop
+# 🌌 ASTRO OS
 
-Astro OS is a community Debian 13 (Trixie) live-system project for 64-bit Intel/AMD PCs. Version 5.0 focuses on a usable everyday desktop rather than a mock-up: KDE Plasma, hardware firmware, networking, audio, Bluetooth, printing, browsers, office tools, Flatpak, gaming utilities, a welcome app, and a live installer entry point.
+### A new way to experience your desktop.
 
-**This ZIP is buildable source, not a prebuilt or hardware-tested ISO.** GitHub Actions builds the ISO. A successful build still needs VM and real-hardware testing before installation.
+ASTRO OS is a Debian-based desktop operating system designed for everyday computing, productivity, customization and gaming.
 
-## Design goals
+**Built for freedom. Designed for everyone.**
 
-- Familiar desktop layout: bottom panel, application launcher, pinned apps, system tray and file manager.
-- No bundled AI assistant, Copilot clone, AI sidebar, or AI-generated content.
-- Debian package management (`apt`) plus Flatpak for optional apps.
-- Gaming-ready foundations, while being honest about game compatibility.
-- No forced online account, telemetry service, or subscription.
+## ✨ Features
 
-## Included desktop and applications
-
-- Debian 13 Trixie, amd64
-- KDE Plasma desktop, SDDM, Dolphin, Konsole, System Settings, Discover
+- KDE Plasma desktop environment
 - Firefox ESR and Chromium
-- NetworkManager, Wi-Fi utilities, Bluetooth, PipeWire/WirePlumber
-- Common firmware from Debian's `non-free-firmware` component
-- VLC, LibreOffice, GParted, Synaptic, Kate, Ark, Spectacle
-- Mesa/Vulkan tools, GameMode and MangoHud
-- CUPS printing and SANE network scanning support
-- Flatpak and Astro Welcome / Astro Game Hub
+- Flatpak application support
+- Gaming tools and launchers
+- LibreOffice and VLC
+- Hardware firmware and networking support
+- No forced online accounts
+- No bundled AI assistants or advertising
 
-## Gaming
+## 🎮 Gaming
 
-Astro Game Hub offers optional Flathub installs for Steam, Heroic, Lutris, Prism Launcher and Bottles. They are not all preinstalled; this keeps the ISO smaller and lets you choose what you need.
+ASTRO OS provides a Linux gaming foundation with optional support for:
 
-- **Steam:** Proton works for many games, but not every game or anti-cheat system.
-- **Minecraft:** Prism Launcher supports Minecraft Java; a valid account and game ownership are required.
-- **Roblox:** no officially supported Linux desktop client. Astro OS does not promise Roblox compatibility.
-- **Windows `.exe`:** Bottles/Wine can run some apps, not all. It is not a Windows replacement.
-- **NVIDIA:** the live system uses available open drivers. Install the appropriate Debian NVIDIA driver after installation if needed; test Secure Boot and driver compatibility.
+- Steam
+- Heroic Games Launcher
+- Lutris
+- Prism Launcher
+- Bottles
 
-## Build with GitHub
+Game compatibility varies. Not every Windows game is supported.
 
-1. Extract the ZIP.
-2. Create a GitHub repository, e.g. `astro-os`.
-3. Upload the **contents** of this folder to the repository root. Keep `.github`, `auto`, and `config`.
-4. Open **Actions → Build Astro OS 5.0 ISO → Run workflow**.
-5. Download the artifact `astro-os-5.0-amd64`.
-6. Test the ISO in a virtual machine first.
+## 💻 System
 
-Pushes to `main` or `master` also start a build. The workflow retains artifacts for 14 days.
+| Component | Technology |
+|---|---|
+| Base | Debian 13 |
+| Architecture | AMD64 |
+| Desktop | KDE Plasma |
+| Display | Wayland / X11 |
+| Applications | APT + Flatpak |
+| Project | ASTRO OS |
 
-## Build locally
+## 📥 Download
 
-On a Debian 13 amd64 machine with internet and sufficient free disk space:
+**ASTRO OS 5.0 is currently in development.**
 
-```bash
-chmod +x auto/config scripts/*.sh config/includes.chroot/usr/local/bin/*
-sudo ./scripts/build-local.sh
-```
+A tested ISO will be published in the GitHub Releases section when it is ready.
 
-## Test checklist before installing
+## 🛠️ Contribute
 
-- [ ] ISO boots in UEFI mode
-- [ ] ISO boots in legacy BIOS mode (if supported by the test machine)
-- [ ] Live desktop starts at a usable resolution
-- [ ] Wi-Fi/Ethernet connects
-- [ ] Audio output and microphone work
-- [ ] Keyboard, mouse, USB and Bluetooth work
-- [ ] AMD/NVIDIA graphics behave acceptably
-- [ ] Suspend/resume and brightness work where applicable
-- [ ] Installer detects disks correctly
-- [ ] Installation and first boot succeed
+ASTRO OS is an evolving project. Contributions, suggestions and bug reports are welcome.
 
-Writing an ISO to a USB drive erases that USB drive. Installing an OS can erase the selected internal drive. Back up files and get help from a knowledgeable adult before partitioning or installing.
+## ⚠️ Disclaimer
 
-## Updates
+ASTRO OS is an independent Debian-based project. It is not affiliated with Debian, Valve, Microsoft, Mojang, Epic Games or Roblox.
 
-```bash
-sudo apt update
-sudo apt full-upgrade
-flatpak update
-```
+---
 
-## Limitations
-
-This is a Debian remix, not an official Debian, Valve, Microsoft, Mojang, Epic or Roblox product. Hardware support varies. Not every Windows app or game works on Linux. No source ZIP can guarantee a fully working OS on every computer; the generated ISO must be built and tested.
-
-## License
-
-Project configuration and scripts are GPL-3.0-or-later. Debian packages and third-party applications retain their own licenses and trademarks.
+**ASTRO OS — Built for freedom. Designed for everyone.**
